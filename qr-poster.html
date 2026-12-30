@@ -4,7 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ملصق QR - إنجازات المعلمات اليومية</title>
+
+<!-- ═══ معاينة الواتساب ═══ -->
+<meta property="og:title" content="إنجازات المعلمات اليومية - ابتدائية تحفيظ القرآن بواعر">
+<meta property="og:description" content="امسحي رمز QR لتسجيل إنجازكِ اليومي بضغطة واحدة">
+<meta property="og:image" content="https://enjazaty.github.io/teacher/poster.png">
+<meta property="og:url" content="https://enjazaty.github.io/teacher/qr-poster.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
   :root{
     --purple:#7c3aed; --pink:#ec4899; --text:#1e293b; --muted:#64748b;
@@ -156,7 +166,7 @@
 <body>
 
 <div class="toolbar">
-  <button class="btn btn-primary" onclick="downloadQR()">⬇️ تحميل رمز QR كصورة</button>
+  <button class="btn btn-primary" onclick="downloadPoster()">🖼️ تحميل الملصق كصورة (للواتساب)</button>
   <button class="btn btn-ghost" onclick="copyLink()">📋 نسخ الرابط</button>
   <button class="btn btn-ghost" onclick="copyWhatsApp()">💬 نسخ نص الواتساب</button>
   <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة الملصق</button>
@@ -207,9 +217,6 @@
 <div class="toast" id="toast"></div>
 
 <script>
-// ══════════════════════════════════════════════════════════════
-//  🔗 رابط الموقع
-// ══════════════════════════════════════════════════════════════
 const SITE_URL = 'https://enjazaty.github.io/teacher/';
 
 const linkEl = document.getElementById('site-link');
@@ -217,11 +224,9 @@ linkEl.textContent = SITE_URL;
 linkEl.href = SITE_URL;
 
 // ══════════════════════════════════════════════════════════════
-//  مولّد QR مدمج بالكامل (بدون مكتبات خارجية)
-//  يدعم الإصدارات 1–6 بمستوى تصحيح M (حتى 106 بايت)
+//  مولّد QR مدمج
 // ══════════════════════════════════════════════════════════════
 (function buildQR(){
-  // جداول GF(256)
   const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
   let x = 1;
   for (let i = 0; i < 255; i++) {
@@ -277,7 +282,6 @@ linkEl.href = SITE_URL;
     }
     if (!ver) throw new Error('الرابط طويل جدًا');
 
-    // Bitstream
     const bits = [];
     const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
     pushBits(4, 4);
@@ -297,7 +301,6 @@ linkEl.href = SITE_URL;
     let p = 0;
     while (dataBytes.length < ver.data) dataBytes.push(pads[p++ % 2]);
 
-    // Split blocks
     const blockLen = ver.data / ver.blocks;
     const blocksData = [], blocksEC = [];
     for (let b = 0; b < ver.blocks; b++) {
@@ -331,13 +334,11 @@ linkEl.href = SITE_URL;
     placeFinder(0, size - 7);
     placeFinder(size - 7, 0);
 
-    // Timing
     for (let i = 8; i < size - 8; i++) {
       baseMat[6][i] = i % 2 === 0 ? 1 : 0; reserved[6][i] = true;
       baseMat[i][6] = i % 2 === 0 ? 1 : 0; reserved[i][6] = true;
     }
 
-    // Alignment (V2+)
     if (ver.v >= 2) {
       const cr = size - 7, cc = size - 7;
       for (let dr = -2; dr <= 2; dr++) {
@@ -350,14 +351,12 @@ linkEl.href = SITE_URL;
       }
     }
 
-    // Dark module + format reservation
     baseMat[size - 8][8] = 1;
     reserved[size - 8][8] = true;
     for (let i = 0; i <= 5; i++) { reserved[8][i] = true; reserved[5 - i][8] = true; }
     reserved[8][7] = true; reserved[8][8] = true; reserved[7][8] = true;
     for (let i = 0; i < 8; i++) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
 
-    // Place data bits
     let bitIdx = 0;
     const totalBits = codewords.length * 8;
     let up = true;
@@ -378,7 +377,6 @@ linkEl.href = SITE_URL;
       up = !up;
     }
 
-    // Mask helpers
     const maskFn = [
       (r,c) => (r + c) % 2 === 0,
       (r,c) => r % 2 === 0,
@@ -391,7 +389,7 @@ linkEl.href = SITE_URL;
     ];
 
     function formatBits(mask) {
-      let data = (0 << 3) | mask; // EC M = 00
+      let data = (0 << 3) | mask;
       let rem = data << 10;
       for (let i = 14; i >= 10; i--) {
         if ((rem >> i) & 1) rem ^= (0x537 << (i - 10));
@@ -452,7 +450,6 @@ linkEl.href = SITE_URL;
     return { size, mat: bestMat };
   }
 
-  // رسم على Canvas
   const canvas = document.getElementById('qr-canvas');
   const ctx = canvas.getContext('2d');
   const { size, mat } = encode(SITE_URL);
@@ -473,7 +470,6 @@ linkEl.href = SITE_URL;
   }
 })();
 
-// أدوات
 function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -509,13 +505,25 @@ ${SITE_URL}
   });
 }
 
-function downloadQR(){
-  const canvas = document.getElementById('qr-canvas');
-  const a = document.createElement('a');
-  a.href = canvas.toDataURL('image/png');
-  a.download = 'QR-إنجازات-المعلمات.png';
-  a.click();
-  showToast('✅ تم تحميل رمز QR');
+async function downloadPoster(){
+  showToast('⏳ جاري تحضير الصورة...');
+  try {
+    const poster = document.getElementById('poster');
+    const canvas = await html2canvas(poster, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      allowTaint: true
+    });
+    const link = document.createElement('a');
+    link.download = 'poster.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+    showToast('✅ تم تحميل الملصق باسم poster.png');
+  } catch(err){
+    console.error(err);
+    showToast('⚠️ تعذر إنشاء الصورة — استخدمي لقطة الشاشة');
+  }
 }
 </script>
 </body>
