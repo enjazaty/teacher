@@ -4,28 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إنجازات المعلمات اليومية</title>
-
-<!-- ═══ معاينة الواتساب ═══ -->
 <meta property="og:title" content="إنجازات المعلمات اليومية - ابتدائية تحفيظ القرآن بواعر">
 <meta property="og:description" content="سجّلي إنجازكِ اليومي بضغطة واحدة">
-<meta property="og:image" content="https://enjazaty.github.io/teacher/poster.png">
+<meta property="og:image" content="https://enjazaty.github.io/teacher/poster.png?v=2">
 <meta property="og:url" content="https://enjazaty.github.io/teacher/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237c3aed'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='18' y='14' width='28' height='38' rx='6' fill='%23fff'/%3E%3Crect x='24' y='10' width='16' height='8' rx='4' fill='%237c3aed'/%3E%3Cpath d='M23 34 l6 6 l13 -14' fill='none' stroke='%237c3aed' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#7c3aed">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --purple:#7c3aed; --pink:#ec4899; --blue:#0ea5e9; --green:#10b981;
-    --amber:#f59e0b; --indigo:#6366f1; --cyan:#06b6d4; --red:#ef4444;
-    --text:#1e293b; --muted:#64748b; --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0;
-  }
+  :root{--purple:#7c3aed;--pink:#ec4899;--blue:#0ea5e9;--green:#10b981;--amber:#f59e0b;--indigo:#6366f1;--cyan:#06b6d4;--red:#ef4444;--text:#1e293b;--muted:#64748b;--bg:#f8fafc;--card:#ffffff;--border:#e2e8f0;}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
-
   .hero{background:linear-gradient(135deg,#7c3aed 0%,#a855f7 40%,#ec4899 100%);padding:52px 24px 86px;color:#fff;position:relative;overflow:hidden}
   .hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:rgba(255,255,255,.08);border-radius:50%}
   .hero::after{content:'';position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;background:rgba(255,255,255,.06);border-radius:50%}
@@ -34,7 +26,6 @@
   .hero h1{font-size:38px;font-weight:900;margin:0 auto 14px;line-height:1.35;text-align:center;text-shadow:0 4px 18px rgba(0,0,0,.12)}
   .hero-school{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);padding:9px 20px;border-radius:999px;font-size:15px;font-weight:700;margin:0 auto 10px}
   .hero-principal{font-size:14px;font-weight:600;opacity:.95;text-align:center;margin-top:4px}
-
   .stats-wrap{max-width:1200px;margin:-50px auto 0;padding:0 24px;position:relative;z-index:2}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
   .stat{background:var(--card);padding:20px;border-radius:18px;box-shadow:0 8px 32px rgba(15,23,42,.08);border:1px solid var(--border);display:flex;align-items:center;gap:14px;transition:.25s}
@@ -44,14 +35,12 @@
   .stat-label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
   .stat-value{font-size:24px;font-weight:800;color:var(--text);line-height:1.2}
   .stat-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
-
   .container{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
   .section{margin-bottom:48px}
   .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
   .section-head h2{font-size:22px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px}
   .section-head h2::before{content:'';width:5px;height:24px;background:var(--purple);border-radius:3px}
   .section-desc{font-size:14px;color:var(--muted);margin-top:4px}
-
   .type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
   .type-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;text-align:center;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden}
   .type-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--card-color,var(--purple));opacity:0;transition:.25s}
@@ -61,7 +50,6 @@
   .type-icon{font-size:36px;transition:.25s;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--icon-bg,rgba(124,58,237,.1))}
   .type-name{font-size:15px;font-weight:700;color:var(--text)}
   .type-hint{font-size:12px;color:var(--muted);font-weight:500}
-
   .recent-list{display:flex;flex-direction:column;gap:12px}
   .recent-item{background:var(--card);padding:16px 20px;border-radius:14px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;transition:.2s}
   .recent-item:hover{box-shadow:0 4px 16px rgba(15,23,42,.06)}
@@ -71,17 +59,20 @@
   .recent-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px}
   .recent-meta span{display:inline-flex;align-items:center;gap:4px}
   .recent-date{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;flex-shrink:0}
+  .recent-evidence{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .evidence-thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;border:2px solid #ede9fe;cursor:pointer;transition:.2s}
+  .evidence-thumb:hover{transform:scale(1.05);border-color:var(--purple)}
+  .evidence-link{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#e0f2fe;color:#075985;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;transition:.2s}
+  .evidence-link:hover{background:#bae6fd}
   .empty-state{text-align:center;padding:48px 20px;color:var(--muted);background:var(--card);border-radius:14px;border:1px dashed var(--border)}
   .empty-state .icon{font-size:48px;margin-bottom:12px}
   .empty-state p{font-size:14px}
-
   .btn{font-family:inherit;font-size:14px;font-weight:700;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
   .btn-primary{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.35)}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
   .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
   .btn-ghost{background:var(--card);color:var(--text);border:2px solid var(--border)}
   .btn-ghost:hover{background:#f1f5f9;border-color:var(--purple);color:var(--purple)}
-
   .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
   .modal-backdrop.active{display:flex}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -102,14 +93,16 @@
   .form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
   .form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .modal-footer{padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
-
+  .image-preview{margin-top:8px}
+  .image-preview img{max-width:100%;max-height:200px;border-radius:10px;border:2px solid #e2e8f0;display:block}
+  .remove-btn{display:inline-block;margin-top:8px;background:#fee2e2;color:#991b1b;border:none;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700}
+  .remove-btn:hover{background:#fecaca}
+  .field-hint{font-size:11px;color:var(--muted);margin-top:4px}
   .toast{position:fixed;bottom:24px;right:24px;background:#10b981;color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(16,185,129,.4);z-index:2000;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;display:flex;align-items:center;gap:10px}
   .toast.show{opacity:1;transform:translateY(0)}
   .toast.error{background:#ef4444;box-shadow:0 8px 24px rgba(239,68,68,.4)}
-
   #print-area{display:none}
   .footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
-
   @media (max-width:640px){
     .hero{padding:36px 20px 72px}
     .hero h1{font-size:26px}
@@ -127,6 +120,7 @@
     .form-2col{grid-template-columns:1fr}
     .modal-backdrop{padding:10px;align-items:flex-end}
     .modal{max-height:95vh;border-radius:22px 22px 0 0}
+    .evidence-thumb{width:60px;height:60px}
   }
   @media (max-width:400px){.type-grid{grid-template-columns:1fr}}
 </style>
@@ -144,55 +138,21 @@
 
 <div class="stats-wrap">
   <div class="stats">
-    <div class="stat">
-      <div class="stat-icon" style="background:#ede9fe;color:#7c3aed">📅</div>
-      <div class="stat-info">
-        <div class="stat-label">إنجازات اليوم</div>
-        <div class="stat-value" id="stat-today">0</div>
-        <div class="stat-sub" id="stat-today-date"></div>
-      </div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon" style="background:#dbeafe;color:#0ea5e9">📊</div>
-      <div class="stat-info">
-        <div class="stat-label">إجمالي الإنجازات</div>
-        <div class="stat-value" id="stat-total">0</div>
-      </div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon" style="background:#dcfce7;color:#10b981">👩‍🏫</div>
-      <div class="stat-info">
-        <div class="stat-label">المعلمات المشاركات</div>
-        <div class="stat-value" id="stat-teachers">0</div>
-      </div>
-    </div>
-    <div class="stat">
-      <div class="stat-icon" style="background:#fef3c7;color:#f59e0b">👥</div>
-      <div class="stat-info">
-        <div class="stat-label">المستفيدون</div>
-        <div class="stat-value" id="stat-benef">0</div>
-      </div>
-    </div>
+    <div class="stat"><div class="stat-icon" style="background:#ede9fe;color:#7c3aed">📅</div><div class="stat-info"><div class="stat-label">إنجازات اليوم</div><div class="stat-value" id="stat-today">0</div><div class="stat-sub" id="stat-today-date"></div></div></div>
+    <div class="stat"><div class="stat-icon" style="background:#dbeafe;color:#0ea5e9">📊</div><div class="stat-info"><div class="stat-label">إجمالي الإنجازات</div><div class="stat-value" id="stat-total">0</div></div></div>
+    <div class="stat"><div class="stat-icon" style="background:#dcfce7;color:#10b981">👩‍🏫</div><div class="stat-info"><div class="stat-label">المعلمات المشاركات</div><div class="stat-value" id="stat-teachers">0</div></div></div>
+    <div class="stat"><div class="stat-icon" style="background:#fef3c7;color:#f59e0b">👥</div><div class="stat-info"><div class="stat-label">المستفيدون</div><div class="stat-value" id="stat-benef">0</div></div></div>
   </div>
 </div>
 
 <main class="container">
   <section class="section">
-    <div class="section-head">
-      <div>
-        <h2>اختر نوع الإنجاز</h2>
-        <p class="section-desc">اضغطي على أي بطاقة لتسجيل إنجاز من هذا النوع</p>
-      </div>
-    </div>
+    <div class="section-head"><div><h2>اختر نوع الإنجاز</h2><p class="section-desc">اضغطي على أي بطاقة لتسجيل إنجاز من هذا النوع</p></div></div>
     <div class="type-grid" id="type-grid"></div>
   </section>
-
   <section class="section">
     <div class="section-head">
-      <div>
-        <h2>آخر الإنجازات</h2>
-        <p class="section-desc">آخر 10 إنجازات مسجّلة من جميع المعلمات</p>
-      </div>
+      <div><h2>آخر الإنجازات</h2><p class="section-desc">آخر 10 إنجازات مسجّلة من جميع المعلمات</p></div>
       <button class="btn btn-ghost" onclick="printReport()">🖨️ طباعة التقرير الكامل</button>
     </div>
     <div class="recent-list" id="recent-list">
@@ -241,6 +201,20 @@
           </select>
         </div>
       </div>
+
+      <!-- 🆕 حقل الشاهد -->
+      <div class="form-row" style="border-top:2px dashed #e2e8f0;padding-top:16px;margin-top:8px">
+        <label>📎 الشاهد / الدليل (اختياري)</label>
+        <input type="url" id="f-evidence" placeholder="https://... (رابط صورة، ملف، أو مستند)">
+        <div class="field-hint">الصقي رابطًا لأي دليل (صورة، مستند، فيديو...)</div>
+      </div>
+      <div class="form-row">
+        <label>🖼️ أو ارفعي صورة كشاهد (اختياري)</label>
+        <input type="file" id="f-image" accept="image/*">
+        <div class="field-hint">تُرفع تلقائيًا لـ Google Drive وتُحفظ في السجل</div>
+        <div id="image-preview" class="image-preview"></div>
+      </div>
+
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" onclick="closeModal()">إلغاء</button>
         <button type="submit" class="btn btn-primary" id="submit-btn">💾 حفظ الإنجاز</button>
@@ -257,10 +231,7 @@
 </footer>
 
 <script>
-const CONFIG = {
-  schoolName: 'ابتدائية تحفيظ القرآن بواعر'
-};
-
+const CONFIG = { schoolName: 'ابتدائية تحفيظ القرآن بواعر' };
 const API_URL = 'https://script.google.com/macros/s/AKfycbymQmG6MAqEVeYQ9IP1B3G-fQH17dribR31HwAO1xArVHI6zygKVnXX4ePkof_CAyNI0w/exec';
 
 const TYPES = [
@@ -283,10 +254,7 @@ const todayStr = () => fmtDate(new Date());
 
 function normDate(val) {
   if (val === null || val === undefined || val === '') return '';
-  if (val instanceof Date) {
-    if (isNaN(val.getTime())) return '';
-    return fmtDate(val);
-  }
+  if (val instanceof Date) { if (isNaN(val.getTime())) return ''; return fmtDate(val); }
   let s = String(val).trim();
   if (!s) return '';
   if (/^\d{4}-\d{1,2}-\d{1,2}/.test(s)) {
@@ -295,21 +263,18 @@ function normDate(val) {
   }
   const m = s.match(/^(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{4})/);
   if (m) {
-    let a = parseInt(m[1]), b = parseInt(m[2]);
-    const y = m[3];
+    let a = parseInt(m[1]), b = parseInt(m[2]); const y = m[3];
     if (a > 12) return `${y}-${pad(b)}-${pad(a)}`;
     if (b > 12) return `${y}-${pad(a)}-${pad(b)}`;
     return `${y}-${pad(b)}-${pad(a)}`;
   }
   if (typeof val === 'number') {
-    const msPerDay = 86400000;
     const base = Date.UTC(1899, 11, 30);
-    const d = new Date(base + val * msPerDay);
+    const d = new Date(base + val * 86400000);
     return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
   }
   const d = new Date(s);
-  if (!isNaN(d.getTime())) return fmtDate(d);
-  return s;
+  return isNaN(d.getTime()) ? s : fmtDate(d);
 }
 
 function toast(msg, isError = false) {
@@ -335,9 +300,7 @@ function formatDateAr(dateStr) {
 function renderTypeCards() {
   const grid = document.getElementById('type-grid');
   grid.innerHTML = TYPES.map(t => `
-    <button class="type-card" 
-            style="--card-color:${t.color};--icon-bg:${t.bg}"
-            onclick="openModal('${t.key}')">
+    <button class="type-card" style="--card-color:${t.color};--icon-bg:${t.bg}" onclick="openModal('${t.key}')">
       <div class="type-icon" style="background:${t.bg};color:${t.color}">${t.icon}</div>
       <div class="type-name">${t.key}</div>
       <div class="type-hint">${t.hint}</div>
@@ -358,6 +321,7 @@ function openModal(typeKey) {
   document.getElementById('f-date').value = todayStr();
   document.getElementById('f-status').value = 'منجز';
   document.getElementById('f-teacher').value = '';
+  document.getElementById('image-preview').innerHTML = '';
 
   document.getElementById('modal-backdrop').classList.add('active');
   document.body.style.overflow = 'hidden';
@@ -373,41 +337,122 @@ function closeModal() {
 document.getElementById('modal-backdrop').addEventListener('click', e => {
   if (e.target.id === 'modal-backdrop') closeModal();
 });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal();
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ══════════════════════════════════════════════════════════════
+//  معاينة الصورة
+// ══════════════════════════════════════════════════════════════
+document.getElementById('f-image').addEventListener('change', function(e){
+  const preview = document.getElementById('image-preview');
+  preview.innerHTML = '';
+  if (this.files && this.files[0]) {
+    const file = this.files[0];
+    if (file.size > 20 * 1024 * 1024) {
+      toast('الصورة كبيرة جدًا (الحد 20MB)', true);
+      this.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = ev => {
+      preview.innerHTML = `
+        <img src="${ev.target.result}" alt="معاينة">
+        <button type="button" class="remove-btn" onclick="clearImage()">✕ إزالة الصورة</button>
+      `;
+    };
+    reader.readAsDataURL(file);
+  }
 });
 
+function clearImage(){
+  document.getElementById('f-image').value = '';
+  document.getElementById('image-preview').innerHTML = '';
+}
+
+// ══════════════════════════════════════════════════════════════
+//  ضغط الصورة وتحويلها إلى base64
+// ══════════════════════════════════════════════════════════════
+function compressImage(file, maxSize = 1200, quality = 0.8) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSize || height > maxSize) {
+          if (width > height) { height = Math.round(height * maxSize / width); width = maxSize; }
+          else { width = Math.round(width * maxSize / height); height = maxSize; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width; canvas.height = height;
+        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        resolve({
+          data: dataUrl.split(',')[1],
+          type: 'image/jpeg',
+          name: file.name.replace(/\.[^.]+$/, '') + '-' + Date.now() + '.jpg'
+        });
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+// ══════════════════════════════════════════════════════════════
+//  حفظ إنجاز
+// ══════════════════════════════════════════════════════════════
 async function submitAchievement(e) {
   e.preventDefault();
   if(!selectedType) return;
-
-  const data = {
-    date: normDate(document.getElementById('f-date').value),
-    teacher: document.getElementById('f-teacher').value.trim(),
-    type: selectedType,
-    title: document.getElementById('f-title').value.trim(),
-    desc: document.getElementById('f-desc').value.trim(),
-    beneficiaries: parseInt(document.getElementById('f-benef').value) || 0,
-    status: document.getElementById('f-status').value
-  };
-
-  if(!data.date || !data.teacher || !data.title){
-    toast('يرجى تعبئة الحقول الإلزامية', true);
-    return;
-  }
 
   const btn = document.getElementById('submit-btn');
   btn.disabled = true;
   btn.textContent = '⏳ جاري الحفظ...';
 
   try {
+    // معالجة الصورة إن وجدت
+    const fileInput = document.getElementById('f-image');
+    let imageData = null;
+    if (fileInput.files && fileInput.files[0]) {
+      btn.textContent = '⏳ جاري معالجة الصورة...';
+      imageData = await compressImage(fileInput.files[0]);
+    }
+
+    const data = {
+      date: normDate(document.getElementById('f-date').value),
+      teacher: document.getElementById('f-teacher').value.trim(),
+      type: selectedType,
+      title: document.getElementById('f-title').value.trim(),
+      desc: document.getElementById('f-desc').value.trim(),
+      beneficiaries: parseInt(document.getElementById('f-benef').value) || 0,
+      status: document.getElementById('f-status').value,
+      evidence: document.getElementById('f-evidence').value.trim(),
+      imageData: imageData ? imageData.data : null,
+      imageType: imageData ? imageData.type : null,
+      imageName: imageData ? imageData.name : null
+    };
+
+    if(!data.date || !data.teacher || !data.title){
+      toast('يرجى تعبئة الحقول الإلزامية', true);
+      btn.disabled = false; btn.textContent = '💾 حفظ الإنجاز';
+      return;
+    }
+
     if(API_URL) {
-      await fetch(API_URL, {
+      btn.textContent = imageData ? '⏳ جاري رفع الصورة...' : '⏳ جاري الحفظ...';
+      const res = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {'Content-Type': 'text/plain;charset=utf-8'}
       });
+      const result = await res.json();
+      if(result.status === 'success' && result.evidenceUrl){
+        data.evidence = result.evidenceUrl;
+      }
     }
+
     allAchievements.push({ ...data, ts: Date.now() });
     toast('تم حفظ الإنجاز بنجاح');
     closeModal();
@@ -422,16 +467,11 @@ async function submitAchievement(e) {
 }
 
 async function fetchAchievements() {
-  if(!API_URL) {
-    allAchievements = generateDemo();
-    return;
-  }
+  if(!API_URL) { allAchievements = generateDemo(); return; }
   try {
     const res = await fetch(API_URL + '?t=' + Date.now());
     const data = await res.json();
-    allAchievements = Array.isArray(data)
-      ? data.map(d => ({ ...d, date: normDate(d.date) }))
-      : [];
+    allAchievements = Array.isArray(data) ? data.map(d => ({ ...d, date: normDate(d.date) })) : [];
   } catch(err) {
     console.error('فشل الجلب:', err);
     allAchievements = [];
@@ -440,23 +480,40 @@ async function fetchAchievements() {
 
 function generateDemo() {
   const today = new Date();
-  const items = [];
-  const sample = [
-    { teacher: 'أ. نورة السالم', type: 'توجيه طلابي', title: 'متابعة طالبة متكررة الغياب', ben: 1, status: 'منجز' },
-    { teacher: 'أ. منى العتيبي', type: 'نشاط مدرسي', title: 'تنظيم مسابقة ثقافية', ben: 25, status: 'منجز' },
-    { teacher: 'أ. هدى القحطاني', type: 'إذاعة مدرسية', title: 'إشراف على إذاعة الصباح', ben: 40, status: 'منجز' },
-    { teacher: 'أ. ريم الشهري', type: 'مناوبة', title: 'مناوبة الفسحة الأولى', ben: 0, status: 'منجز' },
-    { teacher: 'أ. سارة الدوسري', type: 'حصة انتظار', title: 'حصة انتظار صف ثاني', ben: 22, status: 'قيد المتابعة' }
-  ];
-  sample.forEach((s, i) => {
-    const d = new Date(today);
-    d.setDate(d.getDate() - Math.floor(i / 2));
-    items.push({
-      date: fmtDate(d), teacher: s.teacher, type: s.type,
-      title: s.title, desc: '', beneficiaries: s.ben, status: s.status, ts: d.getTime()
-    });
-  });
-  return items;
+  return [{
+    date: fmtDate(today), teacher: 'أ. نورة السالم', type: 'توجيه طلابي',
+    title: 'متابعة طالبة متكررة الغياب', desc: '', beneficiaries: 1,
+    status: 'منجز', evidence: '', ts: today.getTime()
+  }];
+}
+
+// ══════════════════════════════════════════════════════════════
+//  استخراج معرف Drive من الرابط
+// ══════════════════════════════════════════════════════════════
+function getDriveId(url){
+  if(!url) return null;
+  const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/);
+  return m ? m[1] : null;
+}
+
+function getDriveThumb(url){
+  const id = getDriveId(url);
+  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w400` : null;
+}
+
+function renderEvidence(a){
+  if(!a.evidence) return '';
+  const thumb = getDriveThumb(a.evidence);
+  if(thumb){
+    return `
+      <div class="recent-evidence">
+        <img src="${thumb}" class="evidence-thumb" alt="شاهد" 
+             onclick="window.open('${a.evidence}','_blank')" 
+             onerror="this.style.display='none'">
+        <a href="${a.evidence}" target="_blank" class="evidence-link">📎 فتح الشاهد</a>
+      </div>`;
+  }
+  return `<div class="recent-evidence"><a href="${a.evidence}" target="_blank" class="evidence-link">📎 عرض الشاهد</a></div>`;
 }
 
 function refreshUI() {
@@ -483,11 +540,7 @@ function refreshUI() {
 
   const list = document.getElementById('recent-list');
   if(recent.length === 0) {
-    list.innerHTML = `
-      <div class="empty-state">
-        <div class="icon">🌸</div>
-        <p>لا توجد إنجازات بعد — اضغطي على أي بطاقة في الأعلى لتبدئي التسجيل</p>
-      </div>`;
+    list.innerHTML = `<div class="empty-state"><div class="icon">🌸</div><p>لا توجد إنجازات بعد — اضغطي على أي بطاقة في الأعلى لتبدئي التسجيل</p></div>`;
     return;
   }
 
@@ -504,6 +557,7 @@ function refreshUI() {
             ${a.beneficiaries ? `<span>👥 ${a.beneficiaries}</span>` : ''}
             <span>📌 ${escapeHtml(a.status || '')}</span>
           </div>
+          ${renderEvidence(a)}
         </div>
         <div class="recent-date">${formatDateAr(normDate(a.date))}</div>
       </div>`;
@@ -516,93 +570,75 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
+// ══════════════════════════════════════════════════════════════
+//  طباعة التقرير
+// ══════════════════════════════════════════════════════════════
 function printReport() {
-  if(allAchievements.length === 0) {
-    toast('لا توجد إنجازات لطباعتها', true);
-    return;
-  }
+  if(allAchievements.length === 0) { toast('لا توجد إنجازات لطباعتها', true); return; }
   const sorted = [...allAchievements].sort((a, b) => normDate(b.date).localeCompare(normDate(a.date)));
   const today = new Date().toLocaleDateString('ar-SA');
   const total = sorted.length;
   const teachersCount = new Set(sorted.map(a => (a.teacher || '').trim()).filter(Boolean)).size;
   const benef = sorted.reduce((s, a) => s + (parseInt(a.beneficiaries) || 0), 0);
 
-  const html = `
-    <!DOCTYPE html>
-    <html lang="ar" dir="rtl">
-    <head>
-      <meta charset="UTF-8">
-      <title>تقرير إنجازات المعلمات</title>
-      <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
-      <style>
-        @page { size: A4; margin: 15mm; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Tajawal', sans-serif; padding: 20px; color: #1e293b; line-height: 1.6; }
-        .header { text-align: center; padding-bottom: 16px; border-bottom: 3px double #7c3aed; margin-bottom: 20px; }
-        .header h1 { font-size: 22px; color: #7c3aed; font-weight: 800; margin-bottom: 4px; }
-        .header h2 { font-size: 14px; color: #64748b; font-weight: 600; }
-        .meta { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-        .summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
-        .summary-item { background: #f3e8ff; padding: 14px; border-radius: 10px; text-align: center; border: 1px solid #d8b4fe; }
-        .summary-item .num { font-size: 22px; font-weight: 800; color: #6d28d9; }
-        .summary-item .lbl { font-size: 11px; color: #6d28d9; }
-        table { width: 100%; border-collapse: collapse; font-size: 12px; }
-        th { background: #7c3aed; color: #fff; padding: 10px 8px; text-align: right; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-        td { padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
-        tbody tr:nth-child(even) { background: #faf5ff; }
-        .footer { margin-top: 24px; text-align: center; font-size: 11px; color: #94a3b8; padding-top: 12px; border-top: 1px solid #e2e8f0; }
-      </style>
-    </head>
-    <body>
-      <div class="header">
-        <h1>${CONFIG.schoolName}</h1>
-        <h2>تقرير إنجازات المعلمات اليومية</h2>
-      </div>
-      <div class="meta">
-        <span>📅 تاريخ التقرير: ${today}</span>
-        <span>📋 إجمالي السجلات: ${total}</span>
-      </div>
-      <div class="summary">
-        <div class="summary-item"><div class="num">${total}</div><div class="lbl">إجمالي الإنجازات</div></div>
-        <div class="summary-item"><div class="num">${teachersCount}</div><div class="lbl">المعلمات</div></div>
-        <div class="summary-item"><div class="num">${benef}</div><div class="lbl">المستفيدون</div></div>
-        <div class="summary-item"><div class="num">${new Set(sorted.map(a => a.type)).size}</div><div class="lbl">أنواع الإنجازات</div></div>
-      </div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:30px">#</th>
-            <th style="width:80px">التاريخ</th>
-            <th style="width:110px">المعلمة</th>
-            <th style="width:90px">النوع</th>
-            <th>العنوان</th>
-            <th style="width:60px">المستفيدون</th>
-            <th style="width:80px">الحالة</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${sorted.map((a, i) => `
-            <tr>
-              <td>${i + 1}</td>
-              <td>${normDate(a.date)}</td>
-              <td>${a.teacher || ''}</td>
-              <td>${a.type || ''}</td>
-              <td>
-                <strong>${a.title || ''}</strong>
-                ${a.desc ? `<br><small style="color:#64748b">${a.desc}</small>` : ''}
-              </td>
-              <td>${a.beneficiaries || '—'}</td>
-              <td>${a.status || ''}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-      <div class="footer">جميع الحقوق محفوظة لمدرسة ابتدائية تحفيظ القرآن بواعر</div>
-      <script>
-        window.onload = () => { window.print(); };
-      <\/script>
-    </body>
-    </html>`;
+  const html = `<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير إنجازات المعلمات</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 15mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Tajawal', sans-serif; padding: 20px; color: #1e293b; line-height: 1.6; }
+.header { text-align: center; padding-bottom: 16px; border-bottom: 3px double #7c3aed; margin-bottom: 20px; }
+.header h1 { font-size: 22px; color: #7c3aed; font-weight: 800; margin-bottom: 4px; }
+.header h2 { font-size: 14px; color: #64748b; font-weight: 600; }
+.meta { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.summary-item { background: #f3e8ff; padding: 14px; border-radius: 10px; text-align: center; border: 1px solid #d8b4fe; }
+.summary-item .num { font-size: 22px; font-weight: 800; color: #6d28d9; }
+.summary-item .lbl { font-size: 11px; color: #6d28d9; }
+table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+th { background: #7c3aed; color: #fff; padding: 10px 8px; text-align: right; font-weight: 700; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+td { padding: 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+tbody tr:nth-child(even) { background: #faf5ff; }
+.ev-id { color: #7c3aed; font-size: 10px; word-break: break-all; direction: ltr; display: block; margin-top: 4px; }
+.footer { margin-top: 24px; text-align: center; font-size: 11px; color: #94a3b8; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+</style></head><body>
+<div class="header"><h1>${CONFIG.schoolName}</h1><h2>تقرير إنجازات المعلمات اليومية</h2></div>
+<div class="meta"><span>📅 تاريخ التقرير: ${today}</span><span>📋 إجمالي السجلات: ${total}</span></div>
+<div class="summary">
+  <div class="summary-item"><div class="num">${total}</div><div class="lbl">إجمالي الإنجازات</div></div>
+  <div class="summary-item"><div class="num">${teachersCount}</div><div class="lbl">المعلمات</div></div>
+  <div class="summary-item"><div class="num">${benef}</div><div class="lbl">المستفيدون</div></div>
+  <div class="summary-item"><div class="num">${sorted.filter(a => a.evidence).length}</div><div class="lbl">الشواهد</div></div>
+</div>
+<table>
+  <thead><tr>
+    <th style="width:25px">#</th>
+    <th style="width:70px">التاريخ</th>
+    <th style="width:100px">المعلمة</th>
+    <th style="width:85px">النوع</th>
+    <th>العنوان</th>
+    <th style="width:50px">المستفيدون</th>
+    <th style="width:70px">الحالة</th>
+    <th style="width:120px">الشاهد</th>
+  </tr></thead>
+  <tbody>
+    ${sorted.map((a, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${normDate(a.date)}</td>
+        <td>${a.teacher || ''}</td>
+        <td>${a.type || ''}</td>
+        <td><strong>${a.title || ''}</strong>${a.desc ? `<br><small style="color:#64748b">${a.desc}</small>` : ''}</td>
+        <td>${a.beneficiaries || '—'}</td>
+        <td>${a.status || ''}</td>
+        <td>${a.evidence ? `<span style="color:#7c3aed;font-weight:700">📎 يوجد</span><span class="ev-id">${a.evidence}</span>` : '—'}</td>
+      </tr>`).join('')}
+  </tbody>
+</table>
+<div class="footer">جميع الحقوق محفوظة لمدرسة ابتدائية تحفيظ القرآن بواعر</div>
+<script>window.onload = () => { window.print(); };<\/script>
+</body></html>`;
 
   const win = window.open('', '_blank');
   win.document.write(html);
