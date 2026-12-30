@@ -202,7 +202,7 @@
 
       <div class="form-row evidence-divider">
         <label>📎 الشاهد / الدليل (اختياري)</label>
-        <input type="url" id="f-evidence" placeholder="https://drive.google.com/...">
+        <input type="text" id="f-evidence" placeholder="https://drive.google.com/..." inputmode="url" autocomplete="off">
         <div class="field-hint">الصقي رابط درايف لأي دليل (صورة، مستند، فيديو...)</div>
       </div>
 
@@ -341,7 +341,7 @@ async function submitAchievement(e) {
     desc: document.getElementById('f-desc').value.trim(),
     beneficiaries: parseInt(document.getElementById('f-benef').value) || 0,
     status: document.getElementById('f-status').value,
-    evidence: document.getElementById('f-evidence').value.trim()
+    evidence: normalizeUrl(document.getElementById('f-evidence').value)
   };
 
   if(!data.date || !data.teacher || !data.title){
