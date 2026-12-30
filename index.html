@@ -93,11 +93,8 @@
   .form-row input:focus,.form-row textarea:focus,.form-row select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12)}
   .form-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .modal-footer{padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
-  .image-preview{margin-top:8px}
-  .image-preview img{max-width:100%;max-height:200px;border-radius:10px;border:2px solid #e2e8f0;display:block}
-  .remove-btn{display:inline-block;margin-top:8px;background:#fee2e2;color:#991b1b;border:none;padding:6px 12px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700}
-  .remove-btn:hover{background:#fecaca}
   .field-hint{font-size:11px;color:var(--muted);margin-top:4px}
+  .evidence-divider{border-top:2px dashed #e2e8f0;padding-top:16px;margin-top:8px}
   .toast{position:fixed;bottom:24px;right:24px;background:#10b981;color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(16,185,129,.4);z-index:2000;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;display:flex;align-items:center;gap:10px}
   .toast.show{opacity:1;transform:translateY(0)}
   .toast.error{background:#ef4444;box-shadow:0 8px 24px rgba(239,68,68,.4)}
@@ -202,17 +199,11 @@
         </div>
       </div>
 
-      <!-- 🆕 حقل الشاهد -->
-      <div class="form-row" style="border-top:2px dashed #e2e8f0;padding-top:16px;margin-top:8px">
+      <!-- 📎 الشاهد -->
+      <div class="form-row evidence-divider">
         <label>📎 الشاهد / الدليل (اختياري)</label>
-        <input type="url" id="f-evidence" placeholder="https://... (رابط صورة، ملف، أو مستند)">
-        <div class="field-hint">الصقي رابطًا لأي دليل (صورة، مستند، فيديو...)</div>
-      </div>
-      <div class="form-row">
-        <label>🖼️ أو ارفعي صورة كشاهد (اختياري)</label>
-        <input type="file" id="f-image" accept="image/*">
-        <div class="field-hint">تُرفع تلقائيًا لـ Google Drive وتُحفظ في السجل</div>
-        <div id="image-preview" class="image-preview"></div>
+        <input type="url" id="f-evidence" placeholder="https://drive.google.com/...">
+        <div class="field-hint">الصقي رابط درايف لأي دليل (صورة، مستند، فيديو...)</div>
       </div>
 
       <div class="modal-footer">
@@ -321,7 +312,6 @@ function openModal(typeKey) {
   document.getElementById('f-date').value = todayStr();
   document.getElementById('f-status').value = 'منجز';
   document.getElementById('f-teacher').value = '';
-  document.getElementById('image-preview').innerHTML = '';
 
   document.getElementById('modal-backdrop').classList.add('active');
   document.body.style.overflow = 'hidden';
@@ -339,120 +329,38 @@ document.getElementById('modal-backdrop').addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-// ══════════════════════════════════════════════════════════════
-//  معاينة الصورة
-// ══════════════════════════════════════════════════════════════
-document.getElementById('f-image').addEventListener('change', function(e){
-  const preview = document.getElementById('image-preview');
-  preview.innerHTML = '';
-  if (this.files && this.files[0]) {
-    const file = this.files[0];
-    if (file.size > 20 * 1024 * 1024) {
-      toast('الصورة كبيرة جدًا (الحد 20MB)', true);
-      this.value = '';
-      return;
-    }
-    const reader = new FileReader();
-    reader.onload = ev => {
-      preview.innerHTML = `
-        <img src="${ev.target.result}" alt="معاينة">
-        <button type="button" class="remove-btn" onclick="clearImage()">✕ إزالة الصورة</button>
-      `;
-    };
-    reader.readAsDataURL(file);
-  }
-});
-
-function clearImage(){
-  document.getElementById('f-image').value = '';
-  document.getElementById('image-preview').innerHTML = '';
-}
-
-// ══════════════════════════════════════════════════════════════
-//  ضغط الصورة وتحويلها إلى base64
-// ══════════════════════════════════════════════════════════════
-function compressImage(file, maxSize = 1200, quality = 0.8) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        let { width, height } = img;
-        if (width > maxSize || height > maxSize) {
-          if (width > height) { height = Math.round(height * maxSize / width); width = maxSize; }
-          else { width = Math.round(width * maxSize / height); height = maxSize; }
-        }
-        const canvas = document.createElement('canvas');
-        canvas.width = width; canvas.height = height;
-        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL('image/jpeg', quality);
-        resolve({
-          data: dataUrl.split(',')[1],
-          type: 'image/jpeg',
-          name: file.name.replace(/\.[^.]+$/, '') + '-' + Date.now() + '.jpg'
-        });
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
-// ══════════════════════════════════════════════════════════════
-//  حفظ إنجاز
-// ══════════════════════════════════════════════════════════════
 async function submitAchievement(e) {
   e.preventDefault();
   if(!selectedType) return;
+
+  const data = {
+    date: normDate(document.getElementById('f-date').value),
+    teacher: document.getElementById('f-teacher').value.trim(),
+    type: selectedType,
+    title: document.getElementById('f-title').value.trim(),
+    desc: document.getElementById('f-desc').value.trim(),
+    beneficiaries: parseInt(document.getElementById('f-benef').value) || 0,
+    status: document.getElementById('f-status').value,
+    evidence: document.getElementById('f-evidence').value.trim()
+  };
+
+  if(!data.date || !data.teacher || !data.title){
+    toast('يرجى تعبئة الحقول الإلزامية', true);
+    return;
+  }
 
   const btn = document.getElementById('submit-btn');
   btn.disabled = true;
   btn.textContent = '⏳ جاري الحفظ...';
 
   try {
-    // معالجة الصورة إن وجدت
-    const fileInput = document.getElementById('f-image');
-    let imageData = null;
-    if (fileInput.files && fileInput.files[0]) {
-      btn.textContent = '⏳ جاري معالجة الصورة...';
-      imageData = await compressImage(fileInput.files[0]);
-    }
-
-    const data = {
-      date: normDate(document.getElementById('f-date').value),
-      teacher: document.getElementById('f-teacher').value.trim(),
-      type: selectedType,
-      title: document.getElementById('f-title').value.trim(),
-      desc: document.getElementById('f-desc').value.trim(),
-      beneficiaries: parseInt(document.getElementById('f-benef').value) || 0,
-      status: document.getElementById('f-status').value,
-      evidence: document.getElementById('f-evidence').value.trim(),
-      imageData: imageData ? imageData.data : null,
-      imageType: imageData ? imageData.type : null,
-      imageName: imageData ? imageData.name : null
-    };
-
-    if(!data.date || !data.teacher || !data.title){
-      toast('يرجى تعبئة الحقول الإلزامية', true);
-      btn.disabled = false; btn.textContent = '💾 حفظ الإنجاز';
-      return;
-    }
-
     if(API_URL) {
-      btn.textContent = imageData ? '⏳ جاري رفع الصورة...' : '⏳ جاري الحفظ...';
-      const res = await fetch(API_URL, {
+      await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {'Content-Type': 'text/plain;charset=utf-8'}
       });
-      const result = await res.json();
-      if(result.status === 'success' && result.evidenceUrl){
-        data.evidence = result.evidenceUrl;
-      }
     }
-
     allAchievements.push({ ...data, ts: Date.now() });
     toast('تم حفظ الإنجاز بنجاح');
     closeModal();
@@ -507,8 +415,8 @@ function renderEvidence(a){
   if(thumb){
     return `
       <div class="recent-evidence">
-        <img src="${thumb}" class="evidence-thumb" alt="شاهد" 
-             onclick="window.open('${a.evidence}','_blank')" 
+        <img src="${thumb}" class="evidence-thumb" alt="شاهد"
+             onclick="window.open('${a.evidence}','_blank')"
              onerror="this.style.display='none'">
         <a href="${a.evidence}" target="_blank" class="evidence-link">📎 فتح الشاهد</a>
       </div>`;
