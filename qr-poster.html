@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملصق QR - إنجازات المعلمات اليومية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  :root{
+    --purple:#7c3aed; --pink:#ec4899; --text:#1e293b; --muted:#64748b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Tajawal',system-ui,sans-serif;
+    background:#eef2f7; color:var(--text); padding:24px;
+    min-height:100vh;
+  }
+
+  .toolbar{
+    max-width:800px;margin:0 auto 20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+  }
+  .btn{
+    font-family:inherit;font-size:14px;font-weight:700;padding:11px 18px;
+    border-radius:12px;border:none;cursor:pointer;transition:.2s;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .btn-primary{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.3)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:#fff;color:var(--text);border:2px solid #e2e8f0}
+  .btn-ghost:hover{border-color:var(--purple);color:var(--purple)}
+
+  .poster{
+    max-width:720px;margin:0 auto;background:#fff;border-radius:28px;
+    overflow:hidden;box-shadow:0 20px 60px rgba(15,23,42,.14);
+    position:relative;
+  }
+  .poster::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    border:10px solid transparent;
+    border-image:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899) 1;
+    border-radius:28px;z-index:2;
+  }
+
+  .poster-header{
+    background:linear-gradient(135deg,#7c3aed 0%,#a855f7 45%,#ec4899 100%);
+    color:#fff;padding:34px 28px 30px;text-align:center;position:relative;overflow:hidden;
+  }
+  .poster-header::before{
+    content:'';position:absolute;top:-70px;right:-70px;width:220px;height:220px;
+    background:rgba(255,255,255,.1);border-radius:50%;
+  }
+  .poster-header::after{
+    content:'';position:absolute;bottom:-90px;left:-60px;width:220px;height:220px;
+    background:rgba(255,255,255,.08);border-radius:50%;
+  }
+  .poster-header > *{position:relative;z-index:1}
+  .school-badge{
+    display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);
+    padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:14px;
+  }
+  .poster-header h1{
+    font-size:30px;font-weight:900;line-height:1.35;margin-bottom:8px;
+    text-shadow:0 4px 16px rgba(0,0,0,.15);
+  }
+  .poster-header p{font-size:14px;opacity:.95;font-weight:500}
+
+  .qr-section{
+    padding:34px 28px 24px;text-align:center;
+    background:radial-gradient(circle at center,#faf5ff 0%,#fff 70%);
+  }
+  .qr-frame{
+    display:inline-block;padding:18px;background:#fff;border-radius:24px;
+    box-shadow:0 12px 34px rgba(124,58,237,.18);
+    border:3px solid #ede9fe;position:relative;
+  }
+  .qr-frame canvas{
+    display:block;width:280px;height:280px;max-width:100%;border-radius:12px;
+  }
+  .scan-label{
+    margin-top:16px;font-size:15px;font-weight:700;color:var(--purple);
+    display:inline-flex;align-items:center;gap:6px;
+    background:#f3e8ff;padding:8px 18px;border-radius:999px;
+  }
+
+  .link-box{
+    margin:18px auto 0;max-width:520px;background:#f8fafc;border:2px dashed #c4b5fd;
+    border-radius:14px;padding:12px 16px;display:flex;align-items:center;
+    justify-content:space-between;gap:10px;
+  }
+  .link-box a{
+    font-family:monospace;font-size:13.5px;color:#5b21b6;font-weight:700;
+    text-decoration:none;word-break:break-all;direction:ltr;text-align:left;flex:1;
+  }
+  .copy-btn{
+    background:#7c3aed;color:#fff;border:none;border-radius:9px;
+    padding:8px 13px;font-family:inherit;font-size:12px;font-weight:700;
+    cursor:pointer;white-space:nowrap;transition:.2s;
+  }
+  .copy-btn:hover{background:#6d28d9}
+
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+    padding:8px 28px 28px;
+  }
+  .step{
+    background:#faf5ff;border:1px solid #ede9fe;border-radius:16px;
+    padding:16px 12px;text-align:center;
+  }
+  .step-icon{
+    width:44px;height:44px;margin:0 auto 8px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;
+    background:#ede9fe;color:#7c3aed;
+  }
+  .step h3{font-size:13.5px;font-weight:800;margin-bottom:3px;color:var(--text)}
+  .step p{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+  .poster-footer{
+    background:linear-gradient(135deg,#7c3aed,#a855f7,#ec4899);
+    color:#fff;text-align:center;padding:16px 20px;font-size:12.5px;font-weight:700;
+  }
+
+  .toast{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#10b981;color:#fff;padding:12px 22px;border-radius:12px;
+    font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(16,185,129,.4);
+    opacity:0;transition:.3s;pointer-events:none;z-index:999;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(max-width:640px){
+    body{padding:12px}
+    .poster-header h1{font-size:23px}
+    .qr-frame canvas{width:220px;height:220px}
+    .steps{grid-template-columns:1fr}
+    .link-box{flex-direction:column;align-items:stretch}
+    .link-box a{text-align:center}
+    .copy-btn{width:100%}
+  }
+
+  @media print{
+    @page{size:A4 portrait;margin:8mm}
+    body{background:#fff;padding:0}
+    .toolbar,.toast{display:none!important}
+    .poster{
+      max-width:100%;box-shadow:none;border-radius:0;
+      page-break-inside:avoid;
+    }
+    .poster::before{border-width:6px;border-radius:0}
+    .qr-frame canvas{width:300px;height:300px}
+    .poster-header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .poster-footer{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .step,.qr-frame{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button class="btn btn-primary" onclick="downloadQR()">⬇️ تحميل رمز QR كصورة</button>
+  <button class="btn btn-ghost" onclick="copyLink()">📋 نسخ الرابط</button>
+  <button class="btn btn-ghost" onclick="copyWhatsApp()">💬 نسخ نص الواتساب</button>
+  <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة الملصق</button>
+</div>
+
+<div class="poster" id="poster">
+  <div class="poster-header">
+    <div class="school-badge">🏫 ابتدائية تحفيظ القرآن بواعر</div>
+    <h1>إنجازات المعلمات اليومية</h1>
+    <p>امسحي الرمز لتسجيل إنجازكِ اليومي بضغطة واحدة</p>
+  </div>
+
+  <div class="qr-section">
+    <div class="qr-frame">
+      <canvas id="qr-canvas"></canvas>
+    </div>
+    <div class="scan-label">📱 امسحي الرمز بكاميرا الجوال</div>
+
+    <div class="link-box">
+      <a id="site-link" href="#" target="_blank"></a>
+      <button class="copy-btn" onclick="copyLink()">نسخ</button>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-icon">📷</div>
+      <h3>1. امسحي الرمز</h3>
+      <p>بكاميرا الجوال أو قارئ QR</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">✍️</div>
+      <h3>2. سجّلي الإنجاز</h3>
+      <p>اختاري النوع واكتبي التفاصيل</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">✅</div>
+      <h3>3. حفظ تلقائي</h3>
+      <p>ينزل مباشرة في سجل المدرسة</p>
+    </div>
+  </div>
+
+  <div class="poster-footer">
+    جميع الحقوق محفوظة لمدرسة ابتدائية تحفيظ القرآن بواعر
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  🔗 رابط الموقع النهائي الجديد
+// ══════════════════════════════════════════════════════════════
+const SITE_URL = 'https://enjazaty.github.io/teacher/';
+
+const linkEl = document.getElementById('site-link');
+linkEl.textContent = SITE_URL;
+linkEl.href = SITE_URL;
+
+const canvas = document.getElementById('qr-canvas');
+QRCode.toCanvas(canvas, SITE_URL, {
+  width: 600,
+  margin: 2,
+  errorCorrectionLevel: 'H',
+  color: { dark: '#1e293b', light: '#ffffff' }
+}, function(err){
+  if(err) console.error('QR error:', err);
+});
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function copyLink(){
+  navigator.clipboard.writeText(SITE_URL).then(() => {
+    showToast('✅ تم نسخ الرابط');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = SITE_URL;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('✅ تم نسخ الرابط');
+  });
+}
+
+function copyWhatsApp(){
+  const text =
+`🌸 صباح الخير / مساء النور
+
+رابط تسجيل إنجازات المعلمات اليومية:
+${SITE_URL}
+
+📌 يُعبّأ في نهاية كل يوم دراسي
+⏱️ يستغرق دقيقة واحدة فقط
+📱 يشتغل من الجوال واللابتوب
+
+شكرًا لتعاونكن 🌷
+ابتدائية تحفيظ القرآن بواعر`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('✅ تم نسخ نص الواتساب');
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    showToast('✅ تم نسخ نص الواتساب');
+  });
+}
+
+function downloadQR(){
+  QRCode.toDataURL(SITE_URL, {
+    width: 1200,
+    margin: 2,
+    errorCorrectionLevel: 'H',
+    color: { dark: '#1e293b', light: '#ffffff' }
+  }, function(err, url){
+    if(err){ showToast('تعذر إنشاء الصورة'); return; }
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'QR-إنجازات-المعلمات.png';
+    a.click();
+    showToast('✅ تم تحميل رمز QR');
+  });
+}
+</script>
+</body>
+</html>
