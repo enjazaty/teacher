@@ -60,9 +60,10 @@
   .recent-meta span{display:inline-flex;align-items:center;gap:4px}
   .recent-date{font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap;flex-shrink:0}
   .recent-evidence{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .evidence-thumb-link{display:inline-flex}
   .evidence-thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;border:2px solid #ede9fe;cursor:pointer;transition:.2s}
   .evidence-thumb:hover{transform:scale(1.05);border-color:var(--purple)}
-  .evidence-link{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;background:#e0f2fe;color:#075985;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;transition:.2s}
+  .evidence-link{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;background:#e0f2fe;color:#075985;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;transition:.2s}
   .evidence-link:hover{background:#bae6fd}
   .empty-state{text-align:center;padding:48px 20px;color:var(--muted);background:var(--card);border-radius:14px;border:1px dashed var(--border)}
   .empty-state .icon{font-size:48px;margin-bottom:12px}
@@ -199,10 +200,9 @@
         </div>
       </div>
 
-      <!-- 📎 الشاهد -->
       <div class="form-row evidence-divider">
         <label>📎 الشاهد / الدليل (اختياري)</label>
-        <input type="url" id="f-evidence" placeholder="https://drive.google.com/...">
+        <input type="text" id="f-evidence" placeholder="https://drive.google.com/..." inputmode="url" autocomplete="off">
         <div class="field-hint">الصقي رابط درايف لأي دليل (صورة، مستند، فيديو...)</div>
       </div>
 
@@ -222,8 +222,14 @@
 </footer>
 
 <script>
+// ══════════════════════════════════════════════════════════════
+//  ⚙️ الإعدادات
+// ══════════════════════════════════════════════════════════════
 const CONFIG = { schoolName: 'ابتدائية تحفيظ القرآن بواعر' };
-const API_URL = 'https://script.google.com/macros/s/AKfycbymQmG6MAqEVeYQ9IP1B3G-fQH17dribR31HwAO1xArVHI6zygKVnXX4ePkof_CAyNI0w/exec';
+
+// ⚠️ تأكدي أن هذا رابط النشر الصحيح (ينتهي بـ /exec)
+const API_URL = 'https://script.google.com/macros/s/AKfycbwnZbSwPz74FQhHqmkKPl-4YF4DHkbXAIfdgyEgcsNwTlI1k-ylVjxcRujNGOwof8vjgw/exec
+';
 
 const TYPES = [
   { key:'توجيه طلابي', icon:'🎯', color:'#7c3aed', bg:'#ede9fe', hint:'إرشاد ومتابعة' },
@@ -266,6 +272,29 @@ function normDate(val) {
   }
   const d = new Date(s);
   return isNaN(d.getTime()) ? s : fmtDate(d);
+}
+
+function normalizeUrl(url){
+  if(!url) return '';
+  let u = String(url).trim();
+  if(!u) return '';
+  if(!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  return u;
+}
+
+function escapeAttr(str){
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/"/g,'&quot;')
+    .replace(/'/g,'&#39;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+}
+
+function escapeHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
 }
 
 function toast(msg, isError = false) {
@@ -341,7 +370,7 @@ async function submitAchievement(e) {
     desc: document.getElementById('f-desc').value.trim(),
     beneficiaries: parseInt(document.getElementById('f-benef').value) || 0,
     status: document.getElementById('f-status').value,
-    evidence: document.getElementById('f-evidence').value.trim()
+    evidence: normalizeUrl(document.getElementById('f-evidence').value)
   };
 
   if(!data.date || !data.teacher || !data.title){
@@ -355,19 +384,31 @@ async function submitAchievement(e) {
 
   try {
     if(API_URL) {
-      await fetch(API_URL, {
+      const res = await fetch(API_URL, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {'Content-Type': 'text/plain;charset=utf-8'}
       });
+
+      const text = await res.text();
+      let result = null;
+      try { result = JSON.parse(text); } catch (err) {}
+
+      if (!res.ok || !result || result.status !== 'success') {
+        throw new Error((result && result.message) || 'فشل الحفظ في السحابة');
+      }
     }
-    allAchievements.push({ ...data, ts: Date.now() });
+
     toast('تم حفظ الإنجاز بنجاح');
     closeModal();
+
+    // إعادة جلب البيانات من الشيت للتأكد من ظهورها وثباتها بعد التحديث
+    await fetchAchievements();
     refreshUI();
+
   } catch(err) {
     console.error('فشل الحفظ:', err);
-    toast('تعذر الاتصال — تحققي من الإنترنت', true);
+    toast('تعذر الحفظ: ' + (err.message || 'تحققي من الاتصال'), true);
   } finally {
     btn.disabled = false;
     btn.textContent = '💾 حفظ الإنجاز';
@@ -379,7 +420,9 @@ async function fetchAchievements() {
   try {
     const res = await fetch(API_URL + '?t=' + Date.now());
     const data = await res.json();
-    allAchievements = Array.isArray(data) ? data.map(d => ({ ...d, date: normDate(d.date) })) : [];
+    allAchievements = Array.isArray(data)
+      ? data.map((d, i) => ({ ...d, date: normDate(d.date), _order: i }))
+      : [];
   } catch(err) {
     console.error('فشل الجلب:', err);
     allAchievements = [];
@@ -395,33 +438,31 @@ function generateDemo() {
   }];
 }
 
-// ══════════════════════════════════════════════════════════════
-//  استخراج معرف Drive من الرابط
-// ══════════════════════════════════════════════════════════════
+/* ---------- الشاهد ---------- */
 function getDriveId(url){
   if(!url) return null;
-  const m = String(url).match(/\/d\/([a-zA-Z0-9_-]+)/);
-  return m ? m[1] : null;
-}
-
-function getDriveThumb(url){
-  const id = getDriveId(url);
-  return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w400` : null;
+  const s = String(url);
+  const m1 = s.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if(m1) return m1[1];
+  const m2 = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+  return m2 ? m2[1] : null;
 }
 
 function renderEvidence(a){
-  if(!a.evidence) return '';
-  const thumb = getDriveThumb(a.evidence);
-  if(thumb){
-    return `
-      <div class="recent-evidence">
-        <img src="${thumb}" class="evidence-thumb" alt="شاهد"
-             onclick="window.open('${a.evidence}','_blank')"
-             onerror="this.style.display='none'">
-        <a href="${a.evidence}" target="_blank" class="evidence-link">📎 فتح الشاهد</a>
-      </div>`;
-  }
-  return `<div class="recent-evidence"><a href="${a.evidence}" target="_blank" class="evidence-link">📎 عرض الشاهد</a></div>`;
+  const ev = normalizeUrl(a.evidence);
+  if(!ev) return '';
+  const id = getDriveId(ev);
+  const thumb = id ? `https://drive.google.com/thumbnail?id=${id}&sz=w400` : null;
+
+  return `
+    <div class="recent-evidence">
+      ${thumb ? `
+        <a class="evidence-thumb-link" href="${escapeAttr(ev)}" target="_blank" rel="noopener">
+          <img src="${thumb}" class="evidence-thumb" alt="شاهد"
+               onerror="this.closest('a').style.display='none'">
+        </a>` : ''}
+      <a href="${escapeAttr(ev)}" target="_blank" rel="noopener" class="evidence-link">📎 فتح الشاهد</a>
+    </div>`;
 }
 
 function refreshUI() {
@@ -442,6 +483,9 @@ function refreshUI() {
     .sort((a, b) => {
       const da = normDate(a.date), db = normDate(b.date);
       if(da !== db) return db.localeCompare(da);
+      const oa = (a._order !== undefined) ? a._order : Number.MAX_SAFE_INTEGER;
+      const ob = (b._order !== undefined) ? b._order : Number.MAX_SAFE_INTEGER;
+      if(oa !== ob) return ob - oa;
       return (b.ts || 0) - (a.ts || 0);
     })
     .slice(0, 10);
@@ -472,15 +516,7 @@ function refreshUI() {
   }).join('');
 }
 
-function escapeHtml(str) {
-  const div = document.createElement('div');
-  div.textContent = str;
-  return div.innerHTML;
-}
-
-// ══════════════════════════════════════════════════════════════
-//  طباعة التقرير
-// ══════════════════════════════════════════════════════════════
+/* ---------- طباعة التقرير ---------- */
 function printReport() {
   if(allAchievements.length === 0) { toast('لا توجد إنجازات لطباعتها', true); return; }
   const sorted = [...allAchievements].sort((a, b) => normDate(b.date).localeCompare(normDate(a.date)));
