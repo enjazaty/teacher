@@ -18,6 +18,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:'Tajawal',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;min-height:100vh}
+
   .hero{background:linear-gradient(135deg,#7c3aed 0%,#a855f7 40%,#ec4899 100%);padding:52px 24px 86px;color:#fff;position:relative;overflow:hidden}
   .hero::before{content:'';position:absolute;top:-100px;right:-100px;width:400px;height:400px;background:rgba(255,255,255,.08);border-radius:50%}
   .hero::after{content:'';position:absolute;bottom:-150px;left:-100px;width:500px;height:500px;background:rgba(255,255,255,.06);border-radius:50%}
@@ -26,6 +27,7 @@
   .hero h1{font-size:38px;font-weight:900;margin:0 auto 14px;line-height:1.35;text-align:center;text-shadow:0 4px 18px rgba(0,0,0,.12)}
   .hero-school{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);padding:9px 20px;border-radius:999px;font-size:15px;font-weight:700;margin:0 auto 10px}
   .hero-principal{font-size:14px;font-weight:600;opacity:.95;text-align:center;margin-top:4px}
+
   .stats-wrap{max-width:1200px;margin:-50px auto 0;padding:0 24px;position:relative;z-index:2}
   .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
   .stat{background:var(--card);padding:20px;border-radius:18px;box-shadow:0 8px 32px rgba(15,23,42,.08);border:1px solid var(--border);display:flex;align-items:center;gap:14px;transition:.25s}
@@ -35,12 +37,14 @@
   .stat-label{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:2px}
   .stat-value{font-size:24px;font-weight:800;color:var(--text);line-height:1.2}
   .stat-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+
   .container{max-width:1200px;margin:0 auto;padding:40px 24px 60px}
   .section{margin-bottom:48px}
   .section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
   .section-head h2{font-size:22px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px}
   .section-head h2::before{content:'';width:5px;height:24px;background:var(--purple);border-radius:3px}
   .section-desc{font-size:14px;color:var(--muted);margin-top:4px}
+
   .type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
   .type-card{background:var(--card);border:2px solid var(--border);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;text-align:center;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:12px;position:relative;overflow:hidden}
   .type-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--card-color,var(--purple));opacity:0;transition:.25s}
@@ -50,6 +54,7 @@
   .type-icon{font-size:36px;transition:.25s;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--icon-bg,rgba(124,58,237,.1))}
   .type-name{font-size:15px;font-weight:700;color:var(--text)}
   .type-hint{font-size:12px;color:var(--muted);font-weight:500}
+
   .recent-list{display:flex;flex-direction:column;gap:12px}
   .recent-item{background:var(--card);padding:16px 20px;border-radius:14px;border:1px solid var(--border);display:flex;align-items:flex-start;gap:14px;transition:.2s}
   .recent-item:hover{box-shadow:0 4px 16px rgba(15,23,42,.06)}
@@ -65,15 +70,18 @@
   .evidence-thumb:hover{transform:scale(1.05);border-color:var(--purple)}
   .evidence-link{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;background:#e0f2fe;color:#075985;border-radius:999px;font-size:11.5px;font-weight:700;text-decoration:none;transition:.2s}
   .evidence-link:hover{background:#bae6fd}
+
   .empty-state{text-align:center;padding:48px 20px;color:var(--muted);background:var(--card);border-radius:14px;border:1px dashed var(--border)}
   .empty-state .icon{font-size:48px;margin-bottom:12px}
   .empty-state p{font-size:14px}
+
   .btn{font-family:inherit;font-size:14px;font-weight:700;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
   .btn-primary{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;box-shadow:0 4px 16px rgba(124,58,237,.35)}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(124,58,237,.45)}
   .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
   .btn-ghost{background:var(--card);color:var(--text);border:2px solid var(--border)}
   .btn-ghost:hover{background:#f1f5f9;border-color:var(--purple);color:var(--purple)}
+
   .modal-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.6);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;animation:fadeIn .2s ease}
   .modal-backdrop.active{display:flex}
   @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -96,11 +104,14 @@
   .modal-footer{padding-top:16px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end}
   .field-hint{font-size:11px;color:var(--muted);margin-top:4px}
   .evidence-divider{border-top:2px dashed #e2e8f0;padding-top:16px;margin-top:8px}
+
   .toast{position:fixed;bottom:24px;right:24px;background:#10b981;color:#fff;padding:14px 22px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(16,185,129,.4);z-index:2000;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;display:flex;align-items:center;gap:10px}
   .toast.show{opacity:1;transform:translateY(0)}
   .toast.error{background:#ef4444;box-shadow:0 8px 24px rgba(239,68,68,.4)}
+
   #print-area{display:none}
   .footer{text-align:center;padding:32px 24px;color:var(--muted);font-size:13px;border-top:1px solid var(--border);margin-top:40px}
+
   @media (max-width:640px){
     .hero{padding:36px 20px 72px}
     .hero h1{font-size:26px}
@@ -227,9 +238,7 @@
 // ══════════════════════════════════════════════════════════════
 const CONFIG = { schoolName: 'ابتدائية تحفيظ القرآن بواعر' };
 
-// ⚠️ تأكدي أن هذا رابط النشر الصحيح (ينتهي بـ /exec)
-const API_URL = 'https://script.google.com/macros/s/AKfycbwnZbSwPz74FQhHqmkKPl-4YF4DHkbXAIfdgyEgcsNwTlI1k-ylVjxcRujNGOwof8vjgw/exec
-';
+const API_URL = 'https://script.google.com/macros/s/AKfycbymQmG6MAqEVeYQ9IP1B3G-fQH17dribR31HwAO1xArVHI6zygKVnXX4ePkof_CAyNI0w/exec';
 
 const TYPES = [
   { key:'توجيه طلابي', icon:'🎯', color:'#7c3aed', bg:'#ede9fe', hint:'إرشاد ومتابعة' },
@@ -402,7 +411,6 @@ async function submitAchievement(e) {
     toast('تم حفظ الإنجاز بنجاح');
     closeModal();
 
-    // إعادة جلب البيانات من الشيت للتأكد من ظهورها وثباتها بعد التحديث
     await fetchAchievements();
     refreshUI();
 
