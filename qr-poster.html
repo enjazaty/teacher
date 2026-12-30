@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ملصق QR - إنجازات المعلمات اليومية</title>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
 <style>
   :root{
     --purple:#7c3aed; --pink:#ec4899; --text:#1e293b; --muted:#64748b;
@@ -209,7 +208,7 @@
 
 <script>
 // ══════════════════════════════════════════════════════════════
-//  🔗 رابط الموقع النهائي الجديد
+//  🔗 رابط الموقع
 // ══════════════════════════════════════════════════════════════
 const SITE_URL = 'https://enjazaty.github.io/teacher/';
 
@@ -217,16 +216,264 @@ const linkEl = document.getElementById('site-link');
 linkEl.textContent = SITE_URL;
 linkEl.href = SITE_URL;
 
-const canvas = document.getElementById('qr-canvas');
-QRCode.toCanvas(canvas, SITE_URL, {
-  width: 600,
-  margin: 2,
-  errorCorrectionLevel: 'H',
-  color: { dark: '#1e293b', light: '#ffffff' }
-}, function(err){
-  if(err) console.error('QR error:', err);
-});
+// ══════════════════════════════════════════════════════════════
+//  مولّد QR مدمج بالكامل (بدون مكتبات خارجية)
+//  يدعم الإصدارات 1–6 بمستوى تصحيح M (حتى 106 بايت)
+// ══════════════════════════════════════════════════════════════
+(function buildQR(){
+  // جداول GF(256)
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x; LOG[x] = i;
+    x <<= 1;
+    if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+  const mul = (a, b) => (a && b) ? EXP[LOG[a] + LOG[b]] : 0;
 
+  function genPoly(deg) {
+    let poly = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= mul(poly[j], EXP[i]);
+        next[j + 1] ^= poly[j];
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    const gen = genPoly(ecLen);
+    const res = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      for (let j = 0; j < ecLen - 1; j++) {
+        res[j] = res[j + 1] ^ mul(gen[ecLen - 1 - j], factor);
+      }
+      res[ecLen - 1] = mul(gen[0], factor);
+    }
+    return res;
+  }
+
+  const VERSIONS = [
+    {v:1, size:21, data:16,  ec:10, blocks:1},
+    {v:2, size:25, data:28,  ec:16, blocks:1},
+    {v:3, size:29, data:44,  ec:26, blocks:1},
+    {v:4, size:33, data:64,  ec:18, blocks:2},
+    {v:5, size:37, data:86,  ec:24, blocks:2},
+    {v:6, size:41, data:108, ec:16, blocks:4}
+  ];
+
+  function encode(text) {
+    const bytes = new TextEncoder().encode(text);
+    const need = bytes.length;
+    let ver = null;
+    for (const v of VERSIONS) {
+      const maxBytes = Math.floor((v.data * 8 - 12) / 8);
+      if (need <= maxBytes) { ver = v; break; }
+    }
+    if (!ver) throw new Error('الرابط طويل جدًا');
+
+    // Bitstream
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(4, 4);
+    pushBits(bytes.length, 8);
+    for (const b of bytes) pushBits(b, 8);
+    const maxBits = ver.data * 8;
+    const term = Math.min(4, maxBits - bits.length);
+    pushBits(0, term);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const dataBytes = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataBytes.push(b);
+    }
+    const pads = [0xEC, 0x11];
+    let p = 0;
+    while (dataBytes.length < ver.data) dataBytes.push(pads[p++ % 2]);
+
+    // Split blocks
+    const blockLen = ver.data / ver.blocks;
+    const blocksData = [], blocksEC = [];
+    for (let b = 0; b < ver.blocks; b++) {
+      const slice = dataBytes.slice(b * blockLen, (b + 1) * blockLen);
+      blocksData.push(slice);
+      blocksEC.push(Array.from(rsEncode(slice, ver.ec)));
+    }
+    const codewords = [];
+    for (let i = 0; i < blockLen; i++)
+      for (let b = 0; b < ver.blocks; b++) codewords.push(blocksData[b][i]);
+    for (let i = 0; i < ver.ec; i++)
+      for (let b = 0; b < ver.blocks; b++) codewords.push(blocksEC[b][i]);
+
+    const size = ver.size;
+    const baseMat = Array.from({length: size}, () => new Array(size).fill(0));
+    const reserved = Array.from({length: size}, () => new Array(size).fill(false));
+
+    function placeFinder(gr, gc) {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = gr + r, cc = gc + c;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          reserved[rr][cc] = true;
+          if (r === -1 || r === 7 || c === -1 || c === 7) baseMat[rr][cc] = 0;
+          else if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) baseMat[rr][cc] = 1;
+          else baseMat[rr][cc] = 0;
+        }
+      }
+    }
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    // Timing
+    for (let i = 8; i < size - 8; i++) {
+      baseMat[6][i] = i % 2 === 0 ? 1 : 0; reserved[6][i] = true;
+      baseMat[i][6] = i % 2 === 0 ? 1 : 0; reserved[i][6] = true;
+    }
+
+    // Alignment (V2+)
+    if (ver.v >= 2) {
+      const cr = size - 7, cc = size - 7;
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          const rr = cr + dr, c2 = cc + dc;
+          if (reserved[rr][c2]) continue;
+          reserved[rr][c2] = true;
+          baseMat[rr][c2] = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
+        }
+      }
+    }
+
+    // Dark module + format reservation
+    baseMat[size - 8][8] = 1;
+    reserved[size - 8][8] = true;
+    for (let i = 0; i <= 5; i++) { reserved[8][i] = true; reserved[5 - i][8] = true; }
+    reserved[8][7] = true; reserved[8][8] = true; reserved[7][8] = true;
+    for (let i = 0; i < 8; i++) { reserved[8][size - 1 - i] = true; reserved[size - 1 - i][8] = true; }
+
+    // Place data bits
+    let bitIdx = 0;
+    const totalBits = codewords.length * 8;
+    let up = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < size; i++) {
+        const r = up ? size - 1 - i : i;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!reserved[r][c]) {
+            let bit = 0;
+            if (bitIdx < totalBits) bit = (codewords[bitIdx >> 3] >> (7 - (bitIdx & 7))) & 1;
+            baseMat[r][c] = bit;
+            bitIdx++;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Mask helpers
+    const maskFn = [
+      (r,c) => (r + c) % 2 === 0,
+      (r,c) => r % 2 === 0,
+      (r,c) => c % 3 === 0,
+      (r,c) => (r + c) % 3 === 0,
+      (r,c) => (Math.floor(r/2) + Math.floor(c/3)) % 2 === 0,
+      (r,c) => ((r*c) % 2) + ((r*c) % 3) === 0,
+      (r,c) => (((r*c) % 2) + ((r*c) % 3)) % 2 === 0,
+      (r,c) => (((r+c) % 2) + ((r*c) % 3)) % 2 === 0
+    ];
+
+    function formatBits(mask) {
+      let data = (0 << 3) | mask; // EC M = 00
+      let rem = data << 10;
+      for (let i = 14; i >= 10; i--) {
+        if ((rem >> i) & 1) rem ^= (0x537 << (i - 10));
+      }
+      return ((data << 10) | rem) ^ 0x5412;
+    }
+
+    function applyFormat(mat, mask) {
+      const fmt = formatBits(mask);
+      for (let i = 0; i <= 5; i++) mat[8][i] = (fmt >> (14 - i)) & 1;
+      mat[8][7] = (fmt >> 8) & 1;
+      mat[8][8] = (fmt >> 7) & 1;
+      mat[7][8] = (fmt >> 6) & 1;
+      for (let i = 0; i <= 5; i++) mat[5 - i][8] = (fmt >> (5 - i)) & 1;
+      for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = (fmt >> (14 - i)) & 1;
+      for (let i = 0; i < 7; i++) mat[size - 1 - i][8] = (fmt >> i) & 1;
+      mat[size - 8][8] = 1;
+    }
+
+    function penalty(mat) {
+      let score = 0;
+      for (let r = 0; r < size; r++) {
+        let run = 1;
+        for (let c = 1; c < size; c++) {
+          if (mat[r][c] === mat[r][c-1]) run++;
+          else { if (run >= 5) score += run - 2; run = 1; }
+        }
+        if (run >= 5) score += run - 2;
+      }
+      for (let c = 0; c < size; c++) {
+        let run = 1;
+        for (let r = 1; r < size; r++) {
+          if (mat[r][c] === mat[r-1][c]) run++;
+          else { if (run >= 5) score += run - 2; run = 1; }
+        }
+        if (run >= 5) score += run - 2;
+      }
+      for (let r = 0; r < size - 1; r++) {
+        for (let c = 0; c < size - 1; c++) {
+          const v = mat[r][c];
+          if (v === mat[r][c+1] && v === mat[r+1][c] && v === mat[r+1][c+1]) score += 3;
+        }
+      }
+      return score;
+    }
+
+    let bestMat = null, bestScore = Infinity;
+    for (let m = 0; m < 8; m++) {
+      const copy = baseMat.map(row => row.slice());
+      for (let r = 0; r < size; r++)
+        for (let c = 0; c < size; c++)
+          if (!reserved[r][c] && maskFn[m](r, c)) copy[r][c] ^= 1;
+      applyFormat(copy, m);
+      const sc = penalty(copy);
+      if (sc < bestScore) { bestScore = sc; bestMat = copy; }
+    }
+
+    return { size, mat: bestMat };
+  }
+
+  // رسم على Canvas
+  const canvas = document.getElementById('qr-canvas');
+  const ctx = canvas.getContext('2d');
+  const { size, mat } = encode(SITE_URL);
+  const quiet = 4;
+  const total = size + quiet * 2;
+  const scale = 16;
+  canvas.width = total * scale;
+  canvas.height = total * scale;
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#1e293b';
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      if (mat[r][c]) {
+        ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      }
+    }
+  }
+})();
+
+// أدوات
 function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -235,16 +482,10 @@ function showToast(msg){
 }
 
 function copyLink(){
-  navigator.clipboard.writeText(SITE_URL).then(() => {
-    showToast('✅ تم نسخ الرابط');
-  }).catch(() => {
+  navigator.clipboard.writeText(SITE_URL).then(() => showToast('✅ تم نسخ الرابط')).catch(() => {
     const ta = document.createElement('textarea');
-    ta.value = SITE_URL;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-    showToast('✅ تم نسخ الرابط');
+    ta.value = SITE_URL; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); showToast('✅ تم نسخ الرابط');
   });
 }
 
@@ -261,34 +502,20 @@ ${SITE_URL}
 
 شكرًا لتعاونكن 🌷
 ابتدائية تحفيظ القرآن بواعر`;
-
-  navigator.clipboard.writeText(text).then(() => {
-    showToast('✅ تم نسخ نص الواتساب');
-  }).catch(() => {
+  navigator.clipboard.writeText(text).then(() => showToast('✅ تم نسخ نص الواتساب')).catch(() => {
     const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    ta.remove();
-    showToast('✅ تم نسخ نص الواتساب');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove(); showToast('✅ تم نسخ نص الواتساب');
   });
 }
 
 function downloadQR(){
-  QRCode.toDataURL(SITE_URL, {
-    width: 1200,
-    margin: 2,
-    errorCorrectionLevel: 'H',
-    color: { dark: '#1e293b', light: '#ffffff' }
-  }, function(err, url){
-    if(err){ showToast('تعذر إنشاء الصورة'); return; }
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'QR-إنجازات-المعلمات.png';
-    a.click();
-    showToast('✅ تم تحميل رمز QR');
-  });
+  const canvas = document.getElementById('qr-canvas');
+  const a = document.createElement('a');
+  a.href = canvas.toDataURL('image/png');
+  a.download = 'QR-إنجازات-المعلمات.png';
+  a.click();
+  showToast('✅ تم تحميل رمز QR');
 }
 </script>
 </body>
